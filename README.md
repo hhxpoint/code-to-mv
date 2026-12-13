@@ -37,6 +37,7 @@ python pipeline/smoke/render_smoke.py
 
 # 4. 可选：逐帧渲染（Playwright + ffmpeg，输出 1920×1080）
 npm i
+npx playwright install chromium        # 或复用本机 Chrome：加 --channel chrome
 node pipeline/scene-core/render.mjs --out out/scene-demo.mp4 --duration 12
 ```
 

@@ -18,9 +18,11 @@
 
 ```bash
 npm i -D playwright
-npx playwright install chromium
+npx playwright install chromium        # 或复用本机 Chrome
 
 node pipeline/scene-core/render.mjs --out out/scene-demo.mp4 --duration 12
+# 已装 Chrome/Edge 时可跳过 chromium 下载：
+node pipeline/scene-core/render.mjs --out out/scene-demo.mp4 --duration 12 --channel chrome
 ```
 
 输出 1920×1080（6× nearest），同时生成 `out/contact.png` 接触表。
