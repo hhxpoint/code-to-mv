@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>code-to-mv · scene-core preview</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #12151d;
+    --line: #232a38;
+    --text: #c9d1e3;
+    --dim: #6b7488;
+    --accent: #ff6b9d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 40px;
+    gap: 18px;
+  }
+  header { text-align: center; }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  header p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--dim);
+  }
+  #stage {
+    padding: 6px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #0b1026;
+  }
+  .controls {
+    width: min(100%, 720px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-size: 11px;
+  }
+  button {
+    font: inherit;
+    color: var(--bg);
+    background: var(--accent);
+    border: 0;
+    padding: 6px 14px;
+    cursor: pointer;
+  }
+  button:active { transform: translateY(1px); }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    height: 4px;
+  }
+  .readout {
+    display: flex;
+    gap: 14px;
+    min-width: 210px;
+    justify-content: flex-end;
+    color: var(--dim);
+  }
+  .readout b { color: var(--text); font-weight: 600; }
+  footer {
+    font-size: 10px;
+    color: var(--dim);
+    max-width: 640px;
+    text-align: center;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>code-to-mv · scene-core</h1>
+    <p>320×180 · 16 colors · Bayer8 · bodies 12 fps · preview clock only</p>
+  </header>
+
+  <div id="stage">
+    <canvas id="scene" width="320" height="180"></canvas>
+  </div>
+
+  <div class="controls">
+    <button id="play">Pause</button>
+    <input id="seek" type="range" min="0" max="12" step="0.001" value="0">
+    <div class="readout">
+      <span>t <b id="time">0.000</b>s</span>
+      <span>beat <b id="beat">1</b></span>
+      <span><b id="fps">--</b> fps</span>
+    </div>
+  </div>
+
+  <footer>
+    Preview uses requestAnimationFrame; export uses render.mjs and produces identical pixels for the same t.
+    The demo beat grid is 100 BPM — production scenes read beats from <code>analysis/audio.json</code>.
+  </footer>
+
+<script src="scene.js"></script>
+<script>
+(function () {
+  const canvas = document.getElementById('scene');
+  const seek = document.getElementById('seek');
+  const playBtn = document.getElementById('play');
+  const timeEl = document.getElementById('time');
+  const beatEl = document.getElementById('beat');
+  const fpsEl = document.getElementById('fps');
+  const EXPORT = new URLSearchParams(location.search).has('export');
+
+  function fit() {
+    const s = Math.max(1, Math.min(6, Math.floor((window.innerWidth - 64) / 320)));
+    canvas.style.width = (320 * s) + 'px';
+    canvas.style.height = (180 * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  let playing = true;
+  let origin = performance.now();
+  let offset = 0;
+  let last = origin;
+  let ema = 0;
+
+  function current() {
+    const t = playing ? offset + (performance.now() - origin) / 1000 : offset;
+    return Math.min(t, 12);
+  }
+
+  function frame(now) {
+    const dt = now - last;
+    last = now;
+    if (dt > 0) {
+      const inst = 1000 / dt;
+      ema = ema === 0 ? inst : ema * 0.9 + inst * 0.1;
+      fpsEl.textContent = Math.round(ema);
+    }
+    let t = current();
+    if (t >= 12) {
+      t = 12;
+      if (playing) {
+        playing = false;
+        offset = 12;
+        playBtn.textContent = 'Play';
+      }
+    }
+    scene.renderAt(t);
+    seek.value = String(t);
+    timeEl.textContent = t.toFixed(3);
+    beatEl.textContent = String(Math.floor(t / 0.6) + 1);
+    requestAnimationFrame(frame);
+  }
+
+  function toggle() {
+    if (playing) {
+      offset = current();
+      playing = false;
+      playBtn.textContent = 'Play';
+    } else {
+      if (offset >= 12) offset = 0;
+      origin = performance.now();
+      playing = true;
+      playBtn.textContent = 'Pause';
+    }
+  }
+
+  playBtn.addEventListener('click', toggle);
+  seek.addEventListener('input', function () {
+    playing = false;
+    playBtn.textContent = 'Play';
+    offset = Number(seek.value);
+    scene.renderAt(offset);
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      toggle();
+    }
+  });
+
+  if (EXPORT) {
+    document.querySelector('.controls').style.display = 'none';
+    canvas.style.width = '320px';
+    canvas.style.height = '180px';
+    window.scene.renderAt(0);
+    return;
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

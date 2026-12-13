@@ -1,0 +1,21 @@
+{
+  "name": "cga",
+  "colors": 16,
+  "description": "IBM CGA 16 色；强色相、低明度层次，适合 80 年代机房/终端气质。",
+  "ramps": {
+    "dark": ["#000000", "#0000AA", "#00AA00", "#00AAAA", "#AA0000", "#AA00AA", "#AA5500", "#AAAAAA"],
+    "light": ["#555555", "#5555FF", "#55FF55", "#55FFFF", "#FF5555", "#FF55FF", "#FFFF55", "#FFFFFF"]
+  },
+  "roles": {
+    "dark": "背景与主体暗部",
+    "light": "高光、屏幕光、文字"
+  },
+  "usage": {
+    "dominant": "dark",
+    "suggested_acts": ["terminal/verse: dark", "chorus: light 反相"]
+  },
+  "notes": [
+    "CGA 的历史限制是 4 色同屏；本预设是 16 色全集，按镜头再收窄",
+    "避免棕/红混用，容易在低分辨率下糊成一团"
+  ]
+}

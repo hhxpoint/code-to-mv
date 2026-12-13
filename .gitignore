@@ -1,0 +1,33 @@
+# audio and video are never committed
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.aac
+*.ogg
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# per-project working output
+projects/*/out/
+projects/*/analysis/stems/
+projects/*/.cache/
+out/
+
+# node / python
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# keep folder markers
+!projects/_template/
+!examples/*.png

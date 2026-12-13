@@ -1,0 +1,26 @@
+{
+  "name": "night-16",
+  "colors": 16,
+  "description": "深蓝夜空 + 暖月 + 一点霓虹粉；像素 MV 的默认夜间调色板。",
+  "ramps": {
+    "sky": ["#0b1026", "#131a3a", "#1c2854", "#2a3a6e", "#3d528f", "#5a72b0", "#8a9ccb"],
+    "ground": ["#0a0f1e", "#101a30", "#16223f", "#1d2c4d"],
+    "light": ["#f2e9c9", "#ffe9a3", "#c9d8ff"],
+    "accent": ["#ff6b9d", "#ffb86b"]
+  },
+  "roles": {
+    "sky": "L0 背景与抖动渐变",
+    "ground": "地景，由远到近逐渐变暗",
+    "light": "月光/火光/文字主色，走加色缓冲时允许超出",
+    "accent": "唯一强调色，用于围巾、UI、重音"
+  },
+  "usage": {
+    "dominant": "sky",
+    "suggested_acts": ["intro: sky", "verse: ground", "chorus: light + accent"]
+  },
+  "notes": [
+    "无纯黑纯白；最暗 #0a0f1e，最亮 #f2e9c9",
+    "天空只用 Bayer8 抖动，不做线性渐变",
+    "accent 每帧占比控制在 3% 以内"
+  ]
+}

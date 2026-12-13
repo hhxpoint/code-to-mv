@@ -1,0 +1,20 @@
+# Optional production analyzers for pipeline/analyze.
+# The zero-dependency fallback (beats.py) does not need any of these.
+#
+# GPU install first when available:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+
+numpy>=1.24
+soundfile>=0.12
+
+# beats + downbeats
+beat-this>=0.1.0
+
+# stem separation
+demucs>=4.0.1
+
+# word-level lyric alignment
+whisperx>=3.1
+
+# optional: section / structure detection
+# allin1

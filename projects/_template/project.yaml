@@ -1,0 +1,46 @@
+# 项目 brief — 复制整个 _template 目录为 projects/<song>/
+# 只填这一份文件 + 放入有授权的音频，其余由分析/分镜生成。
+
+title: ""
+artist: ""
+slug: ""                      # 目录名，小写英文/拼音，无空格
+
+source:
+  file: source/audio.wav      # 归一化后的 48k stereo wav
+  original: ""                # 原始文件备注（格式/来源），不入库
+  license: ""                 # 例：自己购买的正版音源 / CC-BY / 原创
+  license_ref: ""             # 订单号、授权链接或截图路径（不入库可写离线位置）
+  rights_confirmed: false     # 发布前必须改为 true
+
+song:
+  language: zh                # zh / en / instrumental
+  bpm_hint: 0                 # 0 = 不假设，完全依赖分析
+  duration_hint: 0
+  mood: []                    # 3-5 个词，例：[孤独, 上升, 星夜]
+  energy_curve: ""            # 一句话：哪里起、哪里落
+
+visual:
+  style: pixel                # pixel | pixel-crt | pixel-1bit | pixel-ps1
+  resolution: [320, 180]
+  palette: night-16           # 对应 pipeline/presets/palettes/<name>.json
+  font: ark-pixel-12
+  engine: canvas2d            # canvas2d | hyperframes | remotion | revideo
+  aspect: "16:9"
+
+must_have:
+  motifs: []                  # 必须反复出现的形状/物件
+  images: []                  # 观众应该记住的 1-2 个画面
+  avoid: []                   # 明确不要的东西
+
+references:
+  - url: ""
+    note: ""                  # 只写「学什么」：配色/构图/节奏，不抄内容
+
+delivery:
+  proof_seconds: 30
+  proof_shots: []
+  target: 1080p               # 1080p | 4k
+  deadline: ""
+  publish: []                 # 例：[bilibili, youtube]
+
+notes: ""

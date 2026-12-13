@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Environment check
+        run: python toolkit/env_check.py
+
+      - name: Compile
+        run: |
+          python -m py_compile \
+            toolkit/env_check.py \
+            pipeline/analyze/beats.py \
+            pipeline/analyze/test_beats.py \
+            pipeline/smoke/render_smoke.py
+
+      - name: Beat estimator selftest
+        run: python pipeline/analyze/test_beats.py
+
+      - name: Smoke render
+        run: python pipeline/smoke/render_smoke.py
+
+      - name: Upload contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-contact
+          path: |
+            examples/smoke-contact.png
+            examples/smoke-frame.png
+          if-no-files-found: error

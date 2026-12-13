@@ -1,0 +1,25 @@
+{
+  "name": "gameboy-dmg",
+  "colors": 4,
+  "description": "Game Boy DMG 四色，最严格的像素训练场；只靠抖动表达层次。",
+  "ramps": {
+    "ground": ["#0f380f", "#306230"],
+    "mid": ["#8bac0f"],
+    "sky": ["#8bac0f"],
+    "light": ["#9bbc0f"]
+  },
+  "roles": {
+    "ground": "最暗两级：前景/主体剪影",
+    "mid": "中景与大面积底色",
+    "light": "高光、文字、月光"
+  },
+  "usage": {
+    "dominant": "mid",
+    "suggested_acts": ["全片统一", "靠抖动密度而不是颜色做明暗"]
+  },
+  "notes": [
+    "4 色时不要做渐变；0/25/50/75/100% 五档抖动就够",
+    "主体必须靠轮廓和运动读出来，不能靠颜色区分",
+    "文字用最深色，outline 用最浅色"
+  ]
+}

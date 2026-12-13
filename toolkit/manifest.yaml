@@ -1,0 +1,377 @@
+# 工具清单（机器可读）
+# 更新：2026-12-14 · star 数取该日近似值，仅作选型参考
+# tier: core = 主路线必须；optional = 按需；reference = 只读借鉴，不直接依赖
+# stability: high = API/用法稳定；medium = 可用但需锁版本；low = 实验性
+
+version: 1
+updated: "2026-12-14"
+
+policy:
+  license_gate: "商用/发布前必须核对上游 LICENSE；AGPL（Essentia/librosa 之外）与付费 EULA（Aseprite）默认不进产物链路"
+  pin: "生产项目记录 package-lock.json / pip freeze 到 projects/<song>/env.lock"
+  no_video_models: "不接受「用视频生成模型做像素感」的路线：不可复现、不可卡点"
+
+engines:
+  - id: hyperframes
+    name: HyperFrames
+    repo: https://github.com/heygen-com/hyperframes
+    stars: 101600
+    license: Apache-2.0
+    tier: core
+    role: "HTML + data 属性 + 可 seek 的 GSAP 时间线；适合排版/图形密集 MV"
+    language: TS/JS
+    install: "按仓库 README 安装（npm 包）"
+    stability: medium
+    notes: "渲染前先确认 seek 精度；文本渲染注意字体加载完成"
+
+  - id: remotion
+    name: Remotion
+    repo: https://github.com/remotion-dev/remotion
+    stars: 79300
+    license: Remotion-License
+    tier: optional
+    role: "React 组件化 MV；useCurrentFrame 逐帧确定性"
+    language: TS/React
+    install: "npm create video@latest"
+    stability: high
+    notes: "公司规模超出免费范围需购买 license；canvas 场景需 imageSmoothingEnabled=false"
+
+  - id: revideo
+    name: Revideo
+    repo: https://github.com/midrender/revideo
+    stars: 4300
+    license: Apache-2.0
+    tier: optional
+    role: "TS generator 场景，编程式关键帧"
+    language: TS
+    install: "npm init @revideo/video"
+    stability: medium
+
+  - id: motion-canvas
+    name: Motion Canvas
+    repo: https://github.com/motion-canvas/motion-canvas
+    stars: 17000
+    license: MIT
+    tier: reference
+    role: "可视化时间线思路；不适合像素原生渲染"
+    install: "npm init @motion-canvas@latest"
+    stability: medium
+
+pixel:
+  - id: pixelfx
+    name: pixelfx
+    repo: https://github.com/patch-gg/pixelfx
+    stars: 12600
+    license: MIT
+    tier: core
+    role: "像素特效方法论 + 244 个纯函数特效；双缓冲/种子随机/接触表工具链"
+    language: JS
+    install: "npm i github:patch-gg/pixelfx"
+    stability: high
+    notes: "接入前读 docs/AUTHORING.md，坐标系/pivot 以自己的约定为准"
+
+  - id: dithering-shader
+    name: dithering-shader
+    repo: https://github.com/niccolofanton/dithering-shader
+    stars: 299
+    license: MIT
+    tier: optional
+    role: "Bayer/blue-noise 抖动参考实现"
+    language: GLSL/JS
+
+  - id: lutlight2d
+    name: LutLight2D
+    repo: https://github.com/NullTale/LutLight2D
+    stars: 450
+    license: MIT
+    tier: reference
+    role: "2D 光照 + 调色板查找，借鉴 light buffer 做法"
+    language: C#/Unity
+
+  - id: perfect-retroshaders
+    name: perfect-retroshaders
+    repo: https://github.com/sinedied/perfect-retroshaders
+    stars: 32
+    license: MIT
+    tier: optional
+    role: "CRT/扫描线参数参考"
+    language: GLSL
+
+  - id: crt-shader
+    name: crt-shader
+    repo: https://github.com/OutThisLife/crt-shader
+    stars: 11
+    license: MIT
+    tier: reference
+    role: "单文件 CRT shader 参考"
+
+  - id: vhs-productions
+    name: vhs-productions
+    repo: https://github.com/dmitrykurash/vhs-productions
+    stars: 155
+    license: MIT
+    tier: reference
+    role: "VHS 质感参考"
+
+  - id: mame-psgs
+    name: MAME-PSGS
+    repo: https://github.com/TheCodeTherapy/MAME-PSGS
+    stars: 46
+    license: "check-upstream"
+    tier: reference
+    role: "PS1 风格抖动/顶点吸附参考"
+
+  - id: aseprite
+    name: Aseprite
+    repo: https://github.com/aseprite/aseprite
+    stars: 41500
+    license: Aseprite-EULA
+    tier: optional
+    role: "手绘 sprite/字体像素校对；付费软件"
+    notes: "仅作美术工具，产物为 PNG，不影响代码 license"
+
+  - id: pyxel
+    name: Pyxel
+    repo: https://github.com/kitao/pyxel
+    stars: 18700
+    license: MIT
+    tier: optional
+    role: "Python 复古游戏引擎；快速做交互式像素 demo"
+    install: "pip install pyxel"
+
+  - id: piskel
+    name: Piskel
+    repo: https://github.com/piskelapp/piskel
+    stars: 13100
+    license: Apache-2.0
+    tier: reference
+    role: "浏览器像素编辑器"
+    install: "网页版"
+
+  - id: pixelorama
+    name: Pixelorama
+    repo: https://github.com/Orama-Interactive/Pixelorama
+    stars: 11400
+    license: MIT
+    tier: optional
+    role: "开源像素编辑器"
+
+  - id: libresprite
+    name: LibreSprite
+    repo: https://github.com/LibreSprite/LibreSprite
+    stars: 9000
+    license: GPL-2.0
+    tier: reference
+    role: "Aseprite 的 GPL 分支"
+
+  - id: pixieditor
+    name: PixiEditor
+    repo: https://github.com/PixiEditor/PixiEditor
+    stars: 8200
+    license: MIT
+    tier: optional
+    role: "像素/矢量混合编辑器"
+
+  - id: agent-sprite-forge
+    name: agent-sprite-forge
+    repo: https://github.com/0x0funky/agent-sprite-forge
+    stars: 6800
+    license: "check-upstream"
+    tier: reference
+    role: "Agent 生成 sprite 的流程参考"
+
+  - id: aseprite-mcp
+    name: aseprite-mcp
+    repo: https://github.com/MalloyTheDev/aseprite-mcp
+    stars: 47
+    license: "check-upstream"
+    tier: reference
+    role: "MCP 控制 Aseprite，可做批量导出"
+
+  - id: blockbench
+    name: Blockbench
+    repo: https://github.com/JannisX11/blockbench
+    stars: 6300
+    license: MIT
+    tier: reference
+    role: "低多边形/体素建模，PS1 风格备选"
+
+audio:
+  - id: beat-this
+    name: BeatThis
+    repo: https://github.com/CPJKU/beat_this
+    stars: 522
+    license: MIT
+    tier: core
+    role: "SOTA 节拍/强拍检测（Transformer）"
+    language: Python
+    install: "pip install beat-this"
+    stability: medium
+    notes: "输出 beats/downbeats；GPU 更快，CPU 可用"
+
+  - id: demucs
+    name: Demucs
+    repo: https://github.com/facebookresearch/demucs
+    stars: 10400
+    license: MIT
+    tier: core
+    role: "人声/鼓/贝斯分轨（htdemucs_ft）"
+    language: Python
+    install: "pip install demucs"
+    stability: high
+    notes: "仓库已归档但可用；替代 python-audio-separator"
+
+  - id: whisperx
+    name: WhisperX
+    repo: https://github.com/m-bain/whisperX
+    stars: 26800
+    license: BSD-2-Clause
+    tier: core
+    role: "词级时间戳（large-v3）+ 对齐"
+    language: Python
+    install: "pip install whisperx"
+    stability: medium
+    notes: "先分轨取人声再识别，中文用 --language zh"
+
+  - id: beatthis-fallback
+    name: beats.py（本仓库）
+    repo: ""
+    stars: 0
+    license: MIT
+    tier: core
+    role: "零依赖节拍估计（能量包络自相关）"
+    language: Python
+    install: "内置"
+
+  - id: librosa
+    name: librosa
+    repo: https://github.com/librosa/librosa
+    stars: 7600
+    license: ISC
+    tier: optional
+    role: "通用音频特征/onset/CQT"
+    language: Python
+    install: "pip install librosa"
+
+  - id: essentia
+    name: Essentia
+    repo: https://github.com/MTG/essentia
+    stars: 3200
+    license: AGPL-3.0
+    tier: reference
+    role: "音乐信息检索（调性/响度）"
+    notes: "AGPL：闭源商用慎用，只做离线分析"
+
+  - id: allin1
+    name: allin1
+    repo: https://github.com/mir-aidj/all-in-one
+    stars: 267
+    license: "check-upstream"
+    tier: optional
+    role: "结构/段落分析（intro/verse/chorus）"
+    install: "pip install allin1"
+
+fonts:
+  - id: ark-pixel
+    name: ark-pixel-font
+    repo: https://github.com/TakWolf/ark-pixel-font
+    stars: 5100
+    license: OFL-1.1
+    tier: core
+    role: "中文像素字体 10/12/16px，覆盖全 CJK"
+    install: "下载 Release 的 .ttf"
+    notes: "只在原生字号使用，关闭抗锯齿"
+
+  - id: fusion-pixel
+    name: fusion-pixel-font
+    repo: https://github.com/TakWolf/fusion-pixel-font
+    stars: 3600
+    license: OFL-1.1
+    tier: core
+    role: "中文像素字体 8/10/12px，现代字重"
+    install: "下载 Release"
+
+  - id: zpix
+    name: Zpix
+    repo: https://github.com/SolidZORO/zpix-pixel-font
+    stars: 3100
+    license: OFL-1.1
+    tier: optional
+    role: "12px 中文像素字体（简繁）"
+    install: "下载 Release"
+
+  - id: departure-mono
+    name: Departure Mono
+    repo: https://github.com/rektdeckard/departure-mono
+    stars: 3700
+    license: OFL-1.1
+    tier: optional
+    role: "英文/终端风像素等宽字体"
+    install: "下载 Release"
+
+utilities:
+  - id: ffmpeg
+    name: FFmpeg
+    repo: ""
+    stars: 0
+    license: LGPL/GPL
+    tier: core
+    role: "编码、nearest 放大、接触表、响度"
+    install: "winget install Gyan.FFmpeg"
+    notes: "构建带 libx264 的版本"
+
+  - id: playwright
+    name: Playwright
+    repo: https://github.com/microsoft/playwright
+    stars: 74000
+    license: Apache-2.0
+    tier: core
+    role: "逐帧截图（Chromium）"
+    install: "npm i -D playwright && npx playwright install chromium"
+    stability: high
+
+  - id: hydra
+    name: Hydra
+    repo: https://github.com/hydra-synth/hydra
+    stars: 5700
+    license: MIT
+    tier: reference
+    role: "实时视觉合成，适合氛围背景参考"
+
+  - id: butterchurn
+    name: Butterchurn
+    repo: https://github.com/jberg/butterchurn
+    stars: 5700
+    license: MIT
+    tier: reference
+    role: "MilkDrop 移植，频谱可视化参考"
+
+mv_references:
+  - id: pdoom-video
+    name: pdoom-video
+    repo: https://github.com/mexicat/pdoom-video
+    stars: 4100
+    license: "check-upstream"
+    tier: reference
+    role: "完整 MV 管线范例（Demucs+CTC+时间线+成本）"
+  - id: pdoomvideo
+    name: PDoomVideo
+    repo: https://github.com/JohnHeibel/PDoomVideo
+    stars: 3100
+    license: "check-upstream"
+    tier: reference
+    role: "分镜/文档驱动、「30 秒 proof」方法"
+  - id: world-execute-me
+    name: world-execute-me-lyric-mv
+    repo: https://github.com/Nyankomintsu/world-execute-me-lyric-mv
+    stars: 654
+    license: "check-upstream"
+    tier: reference
+    role: "歌词 MV 视觉"
+  - id: claude-mv-skill
+    name: claude-mv-skill
+    repo: https://github.com/Joker-chichi/claude-mv-skill
+    stars: 300
+    license: "check-upstream"
+    tier: reference
+    role: "Skill 结构参考"

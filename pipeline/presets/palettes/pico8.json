@@ -1,0 +1,24 @@
+{
+  "name": "pico8",
+  "colors": 16,
+  "description": "PICO-8 官方 16 色；高饱和、扁平、适合节奏强的段落。",
+  "ramps": {
+    "dark": ["#000000", "#1D2B53", "#7E2553", "#008751"],
+    "mid": ["#AB5236", "#5F574F", "#C2C3C7"],
+    "light": ["#FFF1E8", "#FF004D", "#FFA300", "#FFEC27", "#00E436", "#29ADFF", "#83769C", "#FF77A8", "#FFCCAA"]
+  },
+  "roles": {
+    "dark": "背景与剪影",
+    "mid": "地面、建筑、次要物体",
+    "light": "高光、特效、文字"
+  },
+  "usage": {
+    "dominant": "dark",
+    "suggested_acts": ["chorus: 高饱和撞色", "break: 只留 dark + light"]
+  },
+  "notes": [
+    "官方色含纯黑 #000000，仅限本预设使用",
+    "避免同时使用超过 3 个高饱和色，否则画面会脏",
+    "光效优先 #FFEC27 / #29ADFF"
+  ]
+}

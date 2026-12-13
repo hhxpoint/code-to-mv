@@ -1,0 +1,16 @@
+{
+  "name": "code-to-mv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic code-rendered pixel-art music videos",
+  "scripts": {
+    "demo": "node pipeline/scene-core/render.mjs --out out/scene-demo.mp4 --duration 12",
+    "render": "node pipeline/scene-core/render.mjs",
+    "env": "python toolkit/env_check.py",
+    "smoke": "python pipeline/smoke/render_smoke.py"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
