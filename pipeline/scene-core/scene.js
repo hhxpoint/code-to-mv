@@ -4,7 +4,7 @@
  *         foreground / figure (12 fps) / dust (additive) / title.
  * Light buffer is additive and may exceed the palette at composite time.
  *
- * Determinism: no Math.random(), no Date, no previous-frame state.
+ * Determinism: no unseeded randomness, no wall clock, no previous-frame state.
  * All motion derives from t and the fixed demo beat grid (100 BPM).
  */
 
@@ -268,9 +268,10 @@
     for (let i = 3; i < image.data.length; i += 4) image.data[i] = 255;
   }
 
-  function renderAt(t) {
+  function renderAt(t, opts) {
     ensureCanvas();
     const time = Math.max(0, t);
+    const withLight = !(opts && opts.light === false);
 
     color.set(skyCache);
     light.fill(0);
@@ -305,9 +306,9 @@
     const data = image.data;
     for (let i = 0, j = 0; i < W * H; i++, j += 4) {
       const k = i * 3;
-      const r = color[k] + light[k] * 255;
-      const g = color[k + 1] + light[k + 1] * 255;
-      const b = color[k + 2] + light[k + 2] * 255;
+      const r = color[k] + (withLight ? light[k] * 255 : 0);
+      const g = color[k + 1] + (withLight ? light[k + 1] * 255 : 0);
+      const b = color[k + 2] + (withLight ? light[k + 2] * 255 : 0);
       data[j] = r > 255 ? 255 : r;
       data[j + 1] = g > 255 ? 255 : g;
       data[j + 2] = b > 255 ? 255 : b;

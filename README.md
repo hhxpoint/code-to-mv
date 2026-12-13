@@ -35,10 +35,19 @@ python pipeline/smoke/render_smoke.py
 #    直接打开 pipeline/scene-core/index.html
 #    或本地起服务：python -m http.server 8080
 
-# 4. 可选：逐帧渲染（Playwright + ffmpeg，输出 1920×1080）
+# 4. 可选：逐帧渲染成片（1920×1080）
 npm i
-npx playwright install chromium        # 或复用本机 Chrome：加 --channel chrome
+# Playwright 会自动复用本机 Chrome；没有 Chrome 时再执行：
+# npx playwright install chromium
+
 node pipeline/scene-core/render.mjs --out out/scene-demo.mp4 --duration 12
+# 零 ffmpeg 路线（浏览器内 WebCodecs 编码，仅视频）：
+node pipeline/scene-core/render.mjs --encoder webcodecs --out out/scene-demo-wc.mp4 --duration 12
+# 混入音轨（需要 ffmpeg 后端）：
+node pipeline/scene-core/render.mjs --audio song.wav --out out/song.mp4 --duration 60
+
+# 5. 场景质检（确定性 / 调色板 / 帧耗时 / 未播种随机）
+node pipeline/scene-core/check.mjs
 ```
 
 产物：`examples/smoke-contact.png`（接触表）、`examples/smoke-frame.png`（单帧）。
@@ -102,8 +111,11 @@ projects/<song>/
 - [x] 零依赖冒烟测试（PNG 接触表输出）
 - [x] 纯 Python 节拍估计（无第三方依赖）
 - [x] 浏览器逐帧渲染（Playwright + Chrome，native → nearest 放大）
+- [x] ffmpeg 免系统安装（npm 自带二进制）与 AAC 音轨混流
+- [x] WebCodecs 零 ffmpeg 导出（H.264 / MP4，视频轨）
+- [x] 场景质检：确定性、调色板、帧耗时、未播种随机
 - [x] Agent Skill 与分阶段提示词
-- [x] CI：环境检查 + 节拍自测 + 冒烟渲染
+- [x] CI：环境检查 + 节拍自测 + 冒烟渲染 + 场景质检 + 1s 成片
 - [ ] 首个正式作品（等待音频授权文件）
 - [ ] Remotion / HyperFrames 模板安装与实测
 - [ ] 歌词强制对齐（WhisperX / CTC）本地验证

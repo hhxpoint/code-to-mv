@@ -39,3 +39,37 @@ jobs:
             examples/smoke-contact.png
             examples/smoke-frame.png
           if-no-files-found: error
+
+  scene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Scene QA
+        run: node pipeline/scene-core/check.mjs
+
+      - name: End-to-end render (1s)
+        run: >
+          node pipeline/scene-core/render.mjs
+          --out out/ci.mp4 --duration 1 --scale 1 --no-contact --encoder ffmpeg
+
+      - name: Verify MP4 streams
+        run: |
+          ffmpeg -version >/dev/null 2>&1 || sudo apt-get install -y ffmpeg
+          ffprobe -v error -show_entries stream=codec_name,width,height -of csv=p=0 out/ci.mp4
+          test $(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 out/ci.mp4) -ge 20
+
+      - name: Upload render
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-render
+          path: out/ci.mp4
+          if-no-files-found: error

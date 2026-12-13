@@ -155,6 +155,27 @@ for (let f = start; f < end; f++) {
 
 这是 PDoomVideo 模式的简化版：headless Chrome 出帧 → ffmpeg 编码。它的优点是**完全可控**，缺点是要自己处理字体、资源、错误恢复。
 
+### 3.1 零 ffmpeg 路线：WebCodecs + mp4-muxer
+
+不想装 ffmpeg 时，可以让浏览器自己编码：
+
+```
+页面 renderAt(t) → canvas 320×180
+  → drawImage 到 1920×1080 离屏 canvas（imageSmoothingEnabled=false）
+  → new VideoFrame(canvas)
+  → VideoEncoder(avc1.640028) → mp4-muxer → POST 回本地 Node → .mp4
+```
+
+- 必须跑在 **secure context**（`http://localhost` 或 https），`file://` 下 `VideoEncoder` 不存在
+- H.264 编码来自 Chrome/Windows 的硬件或内置编码器；`VideoEncoder.isConfigSupported()` 先探测
+- 目前只写**视频轨**；音轨仍建议用 ffmpeg 混流（或后续接 AudioEncoder + AAC）
+- 关键帧每 2 秒一个；码率默认 `W*H*fps*0.12`，像素抖动多时可上调
+- 实测：1920×1080、24fps，Chrome headless 约 200ms/帧，30 秒片约 2–3 分钟
+
+本仓库 `pipeline/scene-core/render.mjs --encoder webcodecs` 即此路线；`--encoder auto` 优先 ffmpeg，缺失时自动回退。
+
+> 另一个省事办法：`npm i @ffmpeg-installer/ffmpeg`，把 ffmpeg 二进制装进 `node_modules`，不污染系统 PATH，质量仍是 x264。
+
 ## 4. 确定性检查清单
 
 逐帧渲染最常见的「同一份代码两次结果不同」来源：

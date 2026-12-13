@@ -320,6 +320,17 @@ utilities:
     install: "winget install Gyan.FFmpeg"
     notes: "构建带 libx264 的版本"
 
+  - id: ffmpeg-installer
+    name: "@ffmpeg-installer/ffmpeg"
+    repo: https://github.com/kribblo/node-ffmpeg-installer
+    stars: 1400
+    license: LGPL/GPL
+    tier: core
+    role: "npm 自带 ffmpeg 二进制，免系统安装"
+    install: "npm i -D @ffmpeg-installer/ffmpeg"
+    notes: "内置 ffmpeg 4.1（2018）；要新特性时用系统 ffmpeg 或下载官方构建"
+    stability: high
+
   - id: playwright
     name: Playwright
     repo: https://github.com/microsoft/playwright
@@ -328,6 +339,17 @@ utilities:
     tier: core
     role: "逐帧截图（Chromium）"
     install: "npm i -D playwright && npx playwright install chromium"
+    stability: high
+
+  - id: mp4-muxer
+    name: mp4-muxer
+    repo: https://github.com/Vanilagy/mp4-muxer
+    stars: 1800
+    license: MIT
+    tier: core
+    role: "WebCodecs 输出的 MP4 封装（零 ffmpeg 路线）"
+    install: "npm i -D mp4-muxer"
+    notes: "作者已转向 Mediabunny（超集）；本项目 API 稳定、够用"
     stability: high
 
   - id: hydra

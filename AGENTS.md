@@ -24,6 +24,14 @@
 python toolkit/env_check.py                 # 环境
 python pipeline/smoke/render_smoke.py       # 零依赖冒烟
 python pipeline/analyze/beats.py song.wav --json analysis/audio.json   # 无依赖节拍
+
+npm i                                       # playwright + npm 版 ffmpeg + mp4-muxer
+node pipeline/scene-core/check.mjs          # 场景质检（确定性/调色板/耗时）
+
+# 出片：auto 优先 ffmpeg，缺失时回退浏览器 WebCodecs
+node pipeline/scene-core/render.mjs --out out/demo.mp4 --duration 12
+node pipeline/scene-core/render.mjs --encoder webcodecs --out out/demo-wc.mp4 --duration 12
+node pipeline/scene-core/render.mjs --audio projects/x/source/audio.wav --duration 30
 ```
 
 生产级分析（需安装）：

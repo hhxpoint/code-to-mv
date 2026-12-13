@@ -6,11 +6,15 @@
   "description": "Deterministic code-rendered pixel-art music videos",
   "scripts": {
     "demo": "node pipeline/scene-core/render.mjs --out out/scene-demo.mp4 --duration 12",
+    "demo:webcodecs": "node pipeline/scene-core/render.mjs --encoder webcodecs --out out/scene-demo-wc.mp4 --duration 12",
     "render": "node pipeline/scene-core/render.mjs",
+    "check": "node pipeline/scene-core/check.mjs",
     "env": "python toolkit/env_check.py",
     "smoke": "python pipeline/smoke/render_smoke.py"
   },
   "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "mp4-muxer": "^5.2.2",
     "playwright": "^1.49.0"
   }
 }
