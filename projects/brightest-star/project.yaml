@@ -1,0 +1,56 @@
+# 项目 brief — 《夜空中最亮的星》像素 MV（第一支作品）
+
+title: "夜空中最亮的星"
+artist: "逃跑计划"
+slug: "brightest-star"
+
+source:
+  file: source/audio.wav
+  original: "original.mp3（44.1kHz / 128kbps / 4:12.37，来源：用户提供）"
+  license: "用户声明已获授权，可公开发布（2026-12-14 口头确认）"
+  license_ref: "授权证明由用户离线保管，不入库"
+  rights_confirmed: true
+
+song:
+  language: zh
+  bpm_hint: 0
+  duration_hint: 252.33
+  mood: [治愈, 仰望, 孤独, 相信, 黎明]
+  energy_curve: "0–9s 吉他引子；9–47s 主歌；47–69s 导歌；69–91s 副歌；91–128s 主歌二；128–172s 导歌+副歌；172–220s 终段副歌；220–252s 尾奏渐弱"
+
+visual:
+  style: pixel
+  resolution: [320, 180]
+  palette: starlit-32
+  font: ark-pixel-12
+  engine: canvas2d
+  aspect: "16:9"
+
+must_have:
+  motifs:
+    - "四角星芒（黑板粉笔星 → 真星 → 弹珠里的星 → 光路 → 黎明）"
+    - "红围巾的孩子（12fps）"
+    - "玻璃弹珠与蜡笔（课桌静物）"
+  images:
+    - "黑板上画着一颗粉笔星，窗外是黄昏"
+    - "星芒在夜空炸开，地面铺出一条光路，孩子沿着光走"
+  avoid:
+    - "高清渲染后缩图"
+    - "抗锯齿文字与渐变"
+    - "每帧随机噪点"
+    - "把歌词或音频提交进仓库"
+
+references:
+  - url: "site/hero-gl.js"
+    note: "同一间教室的光感（窗格光斑、弹珠焦散），只学配色与氛围，不搬代码"
+  - url: "docs/04-pixel-craft.md"
+    note: "S3 16-bit 动画风格：320×180 / 32 色 / 3 层视差 / 12fps 主体 + 24fps 特效"
+
+delivery:
+  proof_seconds: 30
+  proof_shots: []
+  target: 1080p
+  deadline: ""
+  publish: [github-pages]
+
+notes: "第一支作品。歌词文本与音频一律不入库；歌词显示由本地 lyrics.json 驱动（gitignore）。"

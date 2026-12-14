@@ -11,6 +11,16 @@
       "video": "assets/demo.mp4",
       "duration": "DEMO · 12s",
       "tags": ["demo", "320×180", "24fps", "无声样片"]
+    },
+    {
+      "id": "brightest-star",
+      "title": "夜空中最亮的星 · 像素 MV",
+      "meta": "逃跑计划 · 2026 · 4:12",
+      "blurb": "原生 320×180、32 色、逐帧确定性渲染的治愈系 MV：从教室黑板上的粉笔星，到天台、旷野与黎明。",
+      "poster": "assets/brightest-star-poster.png",
+      "video": "assets/brightest-star.mp4",
+      "duration": "04:12",
+      "tags": ["pixel", "320×180", "24fps", "32色", "有声"]
     }
   ]
 }

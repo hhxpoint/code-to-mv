@@ -1,6 +1,7 @@
 # Credits
 
-本仓库只包含**代码、文档与示例像素图**，不包含任何歌曲、歌词或第三方字体文件。
+本仓库包含**代码、文档、示例像素图与随展示站发布的成片**，不包含歌曲音频源文件与歌词文本；
+`site/assets/` 下的字体为 OFL 授权，成片里的音频为用户声明已获授权后导出的成品。
 
 ## 代码
 
@@ -37,8 +38,19 @@ Copyright (c) 2026 hhxpoint — MIT License，见 [LICENSE](LICENSE)。
 ## 调色板
 
 - night-16、cga — 本仓库原创整理
+- starlit-32 — 本仓库原创整理（`pipeline/presets/palettes/starlit-32.json`）
 - gameboy-dmg — 以 Nintendo Game Boy DMG 屏幕四色为参照（色彩本身不受版权保护，名称仅作风格说明）
 - pico8 — PICO-8 官方色板，由 Lexaloffle 定义，仅作风格参照
+
+## 成片（随展示站发布）
+
+| 文件 | 说明 |
+|---|---|
+| `site/assets/brightest-star.mp4` | 《夜空中最亮的星》像素 MV 成片，含歌曲音频 |
+| `site/assets/brightest-star-poster.png` | 封面静帧 |
+
+词曲与录音版权归逃跑计划及版权方所有；仓库只收录用户声明已获授权后导出的成片，
+音频源文件与歌词文本不入库。详见 [projects/brightest-star/CREDITS.md](projects/brightest-star/CREDITS.md)。
 
 ## 示例
 

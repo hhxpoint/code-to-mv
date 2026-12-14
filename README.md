@@ -118,7 +118,7 @@ projects/<song>/
 - [x] 场景质检：确定性、调色板、帧耗时、未播种随机
 - [x] Agent Skill 与分阶段提示词
 - [x] CI：环境检查 + 节拍自测 + 冒烟渲染 + 场景质检 + 1s 成片
-- [ ] 首个正式作品（等待音频授权文件）
+- [x] 首个正式作品：《夜空中最亮的星》像素 MV（用户声明已获授权，2026-12-14；见 [`projects/brightest-star/`](projects/brightest-star/)）
 - [ ] Remotion / HyperFrames 模板安装与实测
 - [ ] 歌词强制对齐（WhisperX / CTC）本地验证
 

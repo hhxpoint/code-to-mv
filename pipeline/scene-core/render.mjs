@@ -20,6 +20,7 @@
  *   --crf <n>          x264 crf, ffmpeg backend only (default 15)
  *   --bitrate <bps>    WebCodecs bitrate (default outW*outH*fps*0.12)
  *   --audio <file>     mux an audio track (ffmpeg backend only)
+ *   --audio-gain <dB>  trim the muxed audio (default 0; AAC overshoots true peak)
  *   --html <file>      scene html (default index.html next to this file)
  *   --channel <name>   installed browser: chrome | msedge (else bundled chromium)
  *   --keep-frames      keep PNG sequence (ffmpeg backend)
@@ -59,6 +60,7 @@ const encoderMode = String(arg('encoder', 'auto'));
 const crf = Number(arg('crf', 15));
 const bitrateArg = Number(arg('bitrate', 0));
 const audioArg = arg('audio', null);
+const audioGain = Number(arg('audio-gain', 0));
 
 if (!Number.isFinite(duration) || duration <= 0) fail('--duration must be > 0');
 if (!Number.isFinite(fps) || fps <= 0) fail('--fps must be > 0');
@@ -67,6 +69,7 @@ if (!['auto', 'ffmpeg', 'webcodecs'].includes(encoderMode)) {
 }
 if (!fs.existsSync(html)) fail('html not found: ' + html);
 if (audioArg && !fs.existsSync(audioArg)) fail('audio not found: ' + audioArg);
+if (!Number.isFinite(audioGain)) fail('--audio-gain must be a number in dB');
 
 const total = Math.round(duration * fps);
 
@@ -227,7 +230,11 @@ async function renderWithFfmpeg(ffmpegPath, browser) {
       '-tune', 'animation',
       '-pix_fmt', 'yuv420p',
       ...(audioArg
-        ? ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest']
+        ? [
+            '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+            ...(audioGain ? ['-af', `volume=${audioGain}dB`] : []),
+            '-shortest'
+          ]
         : ['-an']),
       '-movflags', '+faststart',
       outFile

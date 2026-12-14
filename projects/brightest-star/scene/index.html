@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>brightest-star · 像素 MV 预览</title>
+<style>
+  @font-face {
+    font-family: "Ark Pixel 12";
+    src: url("../../../site/assets/ark-pixel-12.woff2") format("woff2");
+    font-display: block;
+  }
+  :root { --bg: #0b0d12; --panel: #12151d; --line: #232a38; --text: #c9d1e3; --dim: #6b7488; --accent: #ffd98a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  body { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 40px; gap: 18px; }
+  header { text-align: center; }
+  h1 { margin: 0 0 6px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+  header p { margin: 0; font-size: 11px; color: var(--dim); }
+  #stage { padding: 6px; background: var(--panel); border: 1px solid var(--line); }
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; background: #0d1330; }
+  .controls { width: min(100%, 720px); display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); font-size: 11px; }
+  button { font: inherit; color: var(--bg); background: var(--accent); border: 0; padding: 6px 14px; cursor: pointer; }
+  input[type="range"] { flex: 1; accent-color: var(--accent); height: 4px; }
+  .readout { display: flex; gap: 14px; min-width: 260px; justify-content: flex-end; color: var(--dim); }
+  .readout b { color: var(--text); font-weight: 600; }
+  footer { font-size: 10px; color: var(--dim); max-width: 640px; text-align: center; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>brightest-star · scene</h1>
+    <p>320×180 · 32 色 · Bayer8 · 主体 12fps / 特效 24fps · frame = f(t)</p>
+  </header>
+
+  <div id="stage">
+    <canvas id="scene" width="320" height="180"></canvas>
+  </div>
+
+  <div class="controls">
+    <button id="play">Pause</button>
+    <input id="seek" type="range" min="0" max="12" step="0.001" value="0">
+    <div class="readout">
+      <span>t <b id="time">0.000</b>s</span>
+      <span>shot <b id="shot">-</b></span>
+      <span><b id="fps">--</b> fps</span>
+    </div>
+  </div>
+
+  <footer>
+    预览用 requestAnimationFrame；导出用 render.mjs，同一 t 的像素完全一致。
+    镜头、节拍、歌词都来自 <code>scene/data.js</code>（由 tools/build_data.py 生成）。
+  </footer>
+
+<script src="data.js"></script>
+<script src="lib.js"></script>
+<script src="sprites.js"></script>
+<script src="kit.js"></script>
+<script src="shots.js"></script>
+<script src="main.js"></script>
+<script>
+(function () {
+  var canvas = document.getElementById('scene');
+  var seek = document.getElementById('seek');
+  var playBtn = document.getElementById('play');
+  var timeEl = document.getElementById('time');
+  var shotEl = document.getElementById('shot');
+  var fpsEl = document.getElementById('fps');
+  var EXPORT = new URLSearchParams(location.search).has('export');
+  var DUR = (window.MV && window.MV.duration) || 12;
+
+  function fit() {
+    var s = Math.max(1, Math.min(6, Math.floor((window.innerWidth - 64) / 320)));
+    canvas.style.width = (320 * s) + 'px';
+    canvas.style.height = (180 * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  var playing = true;
+  var origin = performance.now();
+  var offset = 0;
+  var last = origin;
+  var ema = 0;
+
+  function current() {
+    return playing ? offset + (performance.now() - origin) / 1000 : offset;
+  }
+
+  function shotName(t) {
+    var shots = window.MV.shots;
+    for (var i = 0; i < shots.length; i++) {
+      if (t >= shots[i].start && t < shots[i].end) return shots[i].id;
+    }
+    return shots[shots.length - 1].id;
+  }
+
+  function frame(now) {
+    var dt = now - last;
+    last = now;
+    if (dt > 0) {
+      var inst = 1000 / dt;
+      ema = ema === 0 ? inst : ema * 0.9 + inst * 0.1;
+      fpsEl.textContent = Math.round(ema);
+    }
+    var t = current();
+    if (t >= DUR) {
+      t = DUR;
+      if (playing) {
+        playing = false;
+        offset = DUR;
+        playBtn.textContent = 'Play';
+      }
+    }
+    window.scene.renderAt(t);
+    seek.value = String(t);
+    timeEl.textContent = t.toFixed(3);
+    shotEl.textContent = shotName(t);
+    requestAnimationFrame(frame);
+  }
+
+  function toggle() {
+    if (playing) {
+      offset = current();
+      playing = false;
+      playBtn.textContent = 'Play';
+    } else {
+      if (offset >= DUR) offset = 0;
+      origin = performance.now();
+      playing = true;
+      playBtn.textContent = 'Pause';
+    }
+  }
+
+  seek.max = String(DUR);
+  playBtn.addEventListener('click', toggle);
+  seek.addEventListener('input', function () {
+    playing = false;
+    playBtn.textContent = 'Play';
+    offset = Number(seek.value);
+    window.scene.renderAt(offset);
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      toggle();
+    }
+  });
+
+  function start() {
+    if (EXPORT) {
+      document.querySelector('.controls').style.display = 'none';
+      canvas.style.width = '320px';
+      canvas.style.height = '180px';
+      window.scene.renderAt(0);
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function ready() {
+    return window.scene && typeof window.scene.renderAt === 'function';
+  }
+
+  if (ready()) start();
+  else {
+    var timer = setInterval(function () {
+      if (ready()) {
+        clearInterval(timer);
+        start();
+      }
+    }, 30);
+  }
+})();
+</script>
+</body>
+</html>

@@ -34,3 +34,8 @@ Thumbs.db
 
 # published showreel clips only; source audio/lyrics still never committed
 !site/assets/*.mp4
+
+# lyrics are never committed (copyrighted); scene/data.js embeds them
+projects/*/analysis/lyrics.json
+projects/*/analysis/lyrics.txt
+projects/*/scene/data.js

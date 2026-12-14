@@ -1,0 +1,230 @@
+version: 1
+song: brightest-star
+fps: 24
+resolution: [320, 180]
+palette: starlit-32
+font: ark-pixel-12
+
+# 切点全部落在 analysis/audio.json 的 downbeats 上（beat_this/final0）。
+# 段落：intro 0–18.32 / verse1 18.32–51.68 / pre1 51.68–71.68 / chorus1 71.68–89.42 /
+#       verse2 89.42–131.70 / pre2+chorus2 131.70–169.46 / bridge 169.46–185.02 /
+#       final 185.02–222.82 / outro 222.82–252.33
+
+shots:
+  - id: intro-01
+    start: 0.000
+    end: 9.420
+    scene: blackboard
+    params: { mode: dusk, titleAt: 0.5, starAt: 4.4, drawAt: 5.6 }
+    motif: [chalk-star, chalk-title]
+    camera: { move: locked }
+    fx: [chalk-dust]
+    text: null
+
+  - id: intro-02
+    start: 9.420
+    end: 18.320
+    scene: classroom
+    params: { mode: dusk, pan: 1, kid: true }
+    motif: [blackboard, sunbeam, desk]
+    camera: { move: pan, px_per_beat: 1 }
+    fx: [sunbeam, chalk-dust]
+    text: null
+
+  - id: verse1-01
+    start: 18.320
+    end: 31.680
+    scene: window
+    params: { mode: dusk, starAt: 2.2, starGain: 1 }
+    motif: [star, window, kid]
+    camera: { move: locked }
+    fx: [twinkle, dust]
+    text: { style: karaoke, position: bottom }
+
+  - id: verse1-02
+    start: 31.680
+    end: 42.780
+    scene: rooftop
+    params: { who: kid, pan: 2, bright: 1 }
+    motif: [star, rooftop, kid]
+    camera: { move: pan, px_per_beat: 2 }
+    fx: [twinkle, parallax]
+    text: { style: karaoke, position: bottom }
+
+  - id: verse1-03
+    start: 42.780
+    end: 51.680
+    scene: rooftop
+    params: { who: friend, friendFade: 0.6, pan: 2, bright: 0.9 }
+    motif: [star, friend]
+    camera: { move: pan, px_per_beat: 2 }
+    fx: [stardust]
+    text: { style: karaoke, position: bottom }
+
+  - id: pre1-01
+    start: 51.680
+    end: 62.800
+    scene: marble
+    motif: [marble, star, crayon]
+    camera: { move: locked }
+    fx: [caustic, dust]
+    text: { style: karaoke, position: bottom }
+
+  - id: pre1-02
+    start: 62.800
+    end: 71.680
+    scene: fieldrun
+    params: { pan: 8, reach: 1 }
+    motif: [kid, star]
+    camera: { move: pan, px_per_beat: 8 }
+    fx: [parallax]
+    text: { style: karaoke, position: bottom }
+
+  - id: chorus1-01
+    start: 71.680
+    end: 80.600
+    scene: lost
+    params: { pan: 4, glow: 0.35 }
+    motif: [dark, kid]
+    camera: { move: pan, px_per_beat: 4 }
+    fx: [fog]
+    text: { style: karaoke, position: bottom }
+
+  - id: chorus1-02
+    start: 80.600
+    end: 89.420
+    scene: lightpath
+    params: { revealAt: 0.4 }
+    motif: [star, light-path, kid]
+    camera: { move: push }
+    fx: [burst, halo]
+    text: { style: karaoke, position: bottom }
+
+  - id: verse2-01
+    start: 89.420
+    end: 102.780
+    scene: rooftop
+    params: { who: friend, friendFade: 0.25, pan: 2, bright: 0.85 }
+    motif: [star, friend]
+    camera: { move: pan, px_per_beat: 2 }
+    fx: [stardust]
+    text: { style: karaoke, position: bottom }
+
+  - id: verse2-02
+    start: 102.780
+    end: 116.120
+    scene: window
+    params: { mode: night, starAt: 0.5, starGain: 1.4 }
+    motif: [star, window]
+    camera: { move: locked }
+    fx: [twinkle]
+    text: { style: karaoke, position: bottom }
+
+  - id: verse2-03
+    start: 116.120
+    end: 131.700
+    scene: rooftop
+    params: { who: adult, pan: 2, bright: 1 }
+    motif: [star, grown-up]
+    camera: { move: pan, px_per_beat: 2 }
+    fx: [twinkle]
+    text: { style: karaoke, position: bottom }
+
+  - id: pre2-01
+    start: 131.700
+    end: 145.040
+    scene: marble
+    motif: [marble, star]
+    camera: { move: locked }
+    fx: [caustic]
+    text: { style: karaoke, position: bottom }
+
+  - id: pre2-02
+    start: 145.040
+    end: 153.920
+    scene: fieldrun
+    params: { pan: 10, reach: 1 }
+    motif: [kid, star]
+    camera: { move: pan, px_per_beat: 10 }
+    fx: [parallax]
+    text: { style: karaoke, position: bottom }
+
+  - id: chorus2-01
+    start: 153.920
+    end: 162.800
+    scene: lost
+    params: { pan: 5, glow: 0.5 }
+    motif: [dark, kid]
+    camera: { move: pan, px_per_beat: 5 }
+    fx: [fog]
+    text: { style: karaoke, position: bottom }
+
+  - id: chorus2-02
+    start: 162.800
+    end: 169.460
+    scene: lightpath
+    params: { revealAt: 0.2 }
+    motif: [star, light-path]
+    camera: { move: push }
+    fx: [burst]
+    text: { style: karaoke, position: bottom }
+
+  - id: bridge-01
+    start: 169.460
+    end: 185.020
+    scene: classroom
+    params: { mode: night, pan: 1, kid: false, glow: 1 }
+    motif: [blackboard, chalk-star]
+    camera: { move: pan, px_per_beat: 1 }
+    fx: [moonbeam]
+    text: { style: karaoke, position: bottom }
+
+  - id: final-01
+    start: 185.020
+    end: 198.360
+    scene: lost
+    params: { pan: 6, glow: 0.7 }
+    motif: [dark, kid]
+    camera: { move: pan, px_per_beat: 6 }
+    fx: [fog]
+    text: { style: karaoke, position: bottom }
+
+  - id: final-02
+    start: 198.360
+    end: 213.900
+    scene: lightpath
+    params: { revealAt: 0.2 }
+    motif: [star, light-path]
+    camera: { move: push }
+    fx: [burst]
+    text: { style: karaoke, position: bottom }
+
+  - id: final-03
+    start: 213.900
+    end: 222.820
+    scene: rooftop
+    params: { who: both, pan: 2, bright: 1 }
+    motif: [star, kid, grown-up]
+    camera: { move: pan, px_per_beat: 2 }
+    fx: [twinkle]
+    text: { style: karaoke, position: bottom }
+
+  - id: outro-01
+    start: 222.820
+    end: 240.540
+    scene: dawn
+    params: { dur: 17.7, pan: 1 }
+    motif: [star-fades, sunrise, grown-up]
+    camera: { move: pan, px_per_beat: 1 }
+    fx: [sunrays]
+    text: { style: karaoke, position: bottom }
+
+  - id: outro-02
+    start: 240.540
+    end: 252.331
+    scene: endcard
+    params: { mode: dawn, titleAt: -1, starAt: -1, drawAt: -1, glow: 1 }
+    motif: [chalk-star, title]
+    camera: { move: locked }
+    fx: [chalk-dust]
+    text: { style: karaoke, position: bottom }

@@ -1,0 +1,40 @@
+{
+  "name": "starlit-32",
+  "colors": 32,
+  "description": "《夜空中最亮的星》专用 32 色：深蓝夜空 + 暖色黄昏 + 教室绿板木色 + 奶白星光。夜戏用 sky/night，副歌加 light，教室与黎明用 dusk/ground/room。",
+  "ramps": {
+    "sky": ["#0d1330", "#141c44", "#1d2a5c", "#2b3d78", "#3f5596", "#5d78b8", "#8fa6d6"],
+    "dusk": ["#6d7fa8", "#8f93b5", "#b99fae", "#dba59b", "#f0b184", "#f8c977", "#fde39b"],
+    "ground": ["#2b1c1a", "#4a2f2a", "#6e4536", "#96604a"],
+    "night": ["#12101c", "#1c1828", "#2a2233", "#3d2f3f"],
+    "light": ["#fff3d0", "#ffd98a", "#f2b46a", "#c9d8ff"],
+    "accent": ["#e8493a", "#f7a531"],
+    "room": ["#1f4038", "#2f5d4e", "#3f7a66", "#c08a56"]
+  },
+  "roles": {
+    "sky": "夜戏背景与抖动渐变，自上而下由近黑蓝到浅蓝地平线",
+    "dusk": "黄昏/黎明天空，教室窗外的天色",
+    "ground": "暖色地景与木桌，由远到近逐渐变暗",
+    "night": "夜间剪影层：人物、屋顶、城市、天际线",
+    "light": "星光、月光、窗光、粉笔字与歌词主色，走加色缓冲时允许超出",
+    "accent": "唯一强调色：红围巾、红横幅、蜡笔、已唱歌词",
+    "room": "黑板绿（1f4038/2f5d4e/3f7a66）与课桌木色 c08a56"
+  },
+  "usage": {
+    "dominant": "sky",
+    "suggested_acts": [
+      "intro: dusk + room",
+      "verse: sky + night",
+      "chorus: sky + light + accent",
+      "bridge: room + night",
+      "outro: dusk + ground"
+    ]
+  },
+  "notes": [
+    "无纯黑纯白；最暗 #12101c，最亮 #fff3d0",
+    "天空只用 Bayer8 有序抖动，不做线性渐变",
+    "accent 每帧占比控制在 3% 以内",
+    "单镜头用色不超过 16，副歌可放宽到 24",
+    "dusk 段与 dusk-16 预设同源，可互相替换"
+  ]
+}
