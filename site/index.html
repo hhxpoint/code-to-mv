@@ -17,12 +17,21 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/ark-pixel-12.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();},3200);</script>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <p class="boot-title">CODE TO MV</p>
+    <div class="boot-bar"><i id="boot-fill"></i></div>
+    <p class="boot-meta"><span id="boot-frame">FRAME 0000</span><span>320 × 180</span></p>
+  </div>
+</div>
 <a class="skip" href="#main">跳到主要内容</a>
 
 <header class="nav" id="nav">
+  <span class="nav-progress" aria-hidden="true"></span>
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="回到顶部">
       <span class="brand-mark" aria-hidden="true"></span>
@@ -49,7 +58,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy reveal">
         <p class="overline">CODE-TO-MV · DETERMINISTIC PIXEL MV</p>
-        <h1>用代码，把一首歌<br>渲染成一部<span class="hl">像素电影</span>。</h1>
+        <h1 data-scramble>用代码，把一首歌<br>渲染成一部<span class="hl">像素电影</span>。</h1>
         <p class="lead">每一帧都是时间的函数，每一个像素都是画出来的。320×180 原生画布、16 色限色板、Bayer 有序抖动、双缓冲光效——这不是滤镜，是工艺。</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#works">观看样片</a>
@@ -64,22 +73,32 @@
         </ul>
       </div>
 
-      <figure class="screen reveal">
-        <div class="screen-bar">
-          <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="screen-title">SCENE-CORE / 320 × 180</span>
-          <span class="screen-rec">REC</span>
+      <div class="stage">
+        <div class="device-in">
+          <figure class="screen" id="hero-device">
+            <span class="mote m1" aria-hidden="true"></span>
+            <span class="mote m2" aria-hidden="true"></span>
+            <span class="mote m3" aria-hidden="true"></span>
+            <span class="mote m4" aria-hidden="true"></span>
+            <div class="screen-bar">
+              <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-title">WEBGL2 RAYMARCH / 320 × 180</span>
+              <span class="screen-rec">REC</span>
+            </div>
+            <div class="screen-body" id="hero-screen" role="img" aria-label="实时渲染的像素夜景：星空、满月、层叠山脊、湖面月光与围巾小人">
+              <img id="hero-fallback" class="screen-fallback" src="assets/hero.png" width="1920" height="1080" alt="" aria-hidden="true" fetchpriority="high">
+              <canvas id="hero-gl" width="320" height="180" aria-hidden="true"></canvas>
+              <span class="scanlines" aria-hidden="true"></span>
+              <span class="glass" aria-hidden="true"></span>
+            </div>
+            <figcaption class="screen-foot">
+              <span id="hero-t">t = 5.20s</span>
+              <span>BAYER 8×8</span>
+              <span>DITHER 16</span>
+            </figcaption>
+          </figure>
         </div>
-        <div class="screen-body">
-          <img src="assets/hero.png" width="1920" height="1080" alt="像素夜景：星空、满月、层叠山脊与围巾小人，全部由代码绘制" fetchpriority="high">
-          <span class="scanlines" aria-hidden="true"></span>
-        </div>
-        <figcaption class="screen-foot">
-          <span>t = 5.20s</span>
-          <span>BAYER 8×8</span>
-          <span>DITHER 16</span>
-        </figcaption>
-      </figure>
+      </div>
     </div>
   </section>
 
@@ -92,21 +111,21 @@
 
   <section class="section" id="works">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal" data-reveal="wipe">
         <p class="sec-index">01 / WORKS</p>
         <h2>作品</h2>
         <p class="sec-desc">每首歌一个独立工作区：归一化 → 分析 → 分镜 → 逐帧渲染 → 质检 → 发布。授权音频到位后，成片会出现在这里。</p>
       </header>
 
       <div class="work-grid" id="work-grid">
-        <article class="work-card reveal" data-work data-id="demo"
+        <article class="work-card reveal" data-tilt="7" data-work data-id="demo"
                  data-title="CODE TO MV · 引擎演示"
                  data-meta="hhxpoint · 2026 · 0:12"
                  data-video="assets/demo.mp4"
                  data-poster="assets/demo-poster.png"
                  data-tags="demo,320×180,24fps,无声样片">
           <button class="work-poster" type="button" aria-label="播放引擎演示样片">
-            <img src="assets/demo-poster.png" width="1280" height="720" alt="引擎演示画面：像素夜空与围巾小人" loading="lazy">
+            <span class="poster-frame"><img src="assets/demo-poster.png" width="1280" height="720" alt="引擎演示画面：像素夜空与围巾小人" loading="lazy"></span>
             <span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1h2v1h1v1h1v1h1v2H7v1H6v1H5v1H3z" fill="currentColor"/></svg></span>
             <span class="work-badge">DEMO · 12s</span>
           </button>
@@ -137,17 +156,17 @@
 
   <section class="section alt" id="toolkit">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal" data-reveal="wipe">
         <p class="sec-index">02 / TOOLKIT</p>
         <h2>工具库</h2>
         <p class="sec-desc">只收录经过验证、许可证清晰、仍在维护的工具。完整清单与安装说明见仓库 <a href="https://github.com/hhxpoint/code-to-mv/blob/main/toolkit/manifest.yaml" target="_blank" rel="noopener">manifest.yaml</a>。</p>
       </header>
 
       <div class="stats reveal" role="list">
-        <div role="listitem"><strong>37</strong><span>项精选工具</span></div>
-        <div role="listitem"><strong>05</strong><span>大类别</span></div>
-        <div role="listitem"><strong>08</strong><span>份方法论文档</span></div>
-        <div role="listitem"><strong>02</strong><span>条编码后端</span></div>
+        <div role="listitem"><strong data-count="37">37</strong><span>项精选工具</span></div>
+        <div role="listitem"><strong data-count="05">05</strong><span>大类别</span></div>
+        <div role="listitem"><strong data-count="08">08</strong><span>份方法论文档</span></div>
+        <div role="listitem"><strong data-count="02">02</strong><span>条编码后端</span></div>
       </div>
 
       <div class="tool-grid">
@@ -196,14 +215,14 @@
 
   <section class="section" id="skills">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal" data-reveal="wipe">
         <p class="sec-index">03 / SKILLS</p>
         <h2>技能与提示词</h2>
         <p class="sec-desc">把「怎么写分镜、怎么定镜头、怎么质检」固化成 Agent 可直接加载的技能包，而不是每次从零试错。</p>
       </header>
 
       <div class="skill-grid">
-        <article class="skill-card reveal">
+        <article class="skill-card reveal" data-tilt="4">
           <p class="skill-kicker">PRIMARY SKILL</p>
           <h3>pixel-mv</h3>
           <p>九步门禁流程，从音频归一化一路走到发布。每一步都有产物与验收条件，未通过不进下一步。</p>
@@ -213,7 +232,7 @@
           <a class="link-arrow" href="https://github.com/hhxpoint/code-to-mv/blob/main/skills/pixel-mv/SKILL.md" target="_blank" rel="noopener">打开技能 <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="skill-card reveal">
+        <article class="skill-card reveal" data-tilt="4">
           <p class="skill-kicker">UMBRELLA SKILL</p>
           <h3>code-to-mv</h3>
           <p>总入口。按目标路由到正确引擎：像素风走 pixel-mv，排版型走 HyperFrames，复杂组件与 3D 走 Remotion。</p>
@@ -243,7 +262,7 @@
 
   <section class="section alt" id="pipeline">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal" data-reveal="wipe">
         <p class="sec-index">04 / PIPELINE</p>
         <h2>从音频到成片</h2>
         <p class="sec-desc">引擎可换，数据契约不变。所有后端只认 audio.json、lyrics.json、storyboard.yaml 三个文件。</p>
@@ -261,7 +280,7 @@
 
   <section class="section" id="standard">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal" data-reveal="wipe">
         <p class="sec-index">05 / STANDARD</p>
         <h2>确定性不是口号</h2>
         <p class="sec-desc">「同一份代码，两次结果不同」——逐帧渲染最常见的故障，这里都有对应修法。验收只有一个：同一帧渲染两次，像素 diff 必须为 0。</p>
@@ -278,13 +297,13 @@
         </ul>
 
         <div class="encoder-cards">
-          <article class="encoder reveal">
+          <article class="encoder reveal" data-tilt="4">
             <p class="enc-kicker">BACKEND A</p>
             <h3>FFmpeg</h3>
             <p>PNG 序列 → x264 CRF 15 · tune animation · yuv420p · AAC 192k，同时生成接触表。画质最好，支持音轨混流。</p>
             <p class="enc-meta">系统安装 · 或 npm 自带二进制 · LGPL/GPL</p>
           </article>
-          <article class="encoder reveal">
+          <article class="encoder reveal" data-tilt="4">
             <p class="enc-kicker">BACKEND B</p>
             <h3>WebCodecs</h3>
             <p>浏览器内 VideoEncoder + mp4-muxer，H.264 输出，零 ffmpeg 依赖。适合快速预览与无系统安装环境。</p>
@@ -306,21 +325,21 @@
 
   <section class="section alt" id="docs">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal" data-reveal="wipe">
         <p class="sec-index">06 / DOCS</p>
         <h2>方法论</h2>
         <p class="sec-desc">八份文档，从宣言到发布合规。先读哪几份，AGENTS.md 里已经排好顺序。</p>
       </header>
 
       <div class="doc-grid">
-        <a class="doc reveal" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/00-manifesto.md" target="_blank" rel="noopener"><span>00</span><b>宣言</b><i>三条不变量</i></a>
-        <a class="doc reveal" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/01-toolchain.md" target="_blank" rel="noopener"><span>01</span><b>工具链选型</b><i>为什么是这些工具</i></a>
-        <a class="doc reveal" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/02-pipeline.md" target="_blank" rel="noopener"><span>02</span><b>流水线</b><i>数据契约与门禁</i></a>
-        <a class="doc reveal" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/03-audio.md" target="_blank" rel="noopener"><span>03</span><b>音频分析</b><i>节拍、分轨、对齐</i></a>
-        <a class="doc reveal" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/04-pixel-craft.md" target="_blank" rel="noopener"><span>04</span><b>像素工艺</b><i>L1–L5 质感分级</i></a>
-        <a class="doc reveal" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/05-rendering-engines.md" target="_blank" rel="noopener"><span>05</span><b>渲染引擎</b><i>确定性检查清单</i></a>
-        <a class="doc reveal" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/06-qa.md" target="_blank" rel="noopener"><span>06</span><b>质检</b><i>什么算通过</i></a>
-        <a class="doc reveal" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/07-publishing-legal.md" target="_blank" rel="noopener"><span>07</span><b>发布与合规</b><i>授权与署名</i></a>
+        <a class="doc reveal" data-tilt="6" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/00-manifesto.md" target="_blank" rel="noopener"><span>00</span><b>宣言</b><i>三条不变量</i></a>
+        <a class="doc reveal" data-tilt="6" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/01-toolchain.md" target="_blank" rel="noopener"><span>01</span><b>工具链选型</b><i>为什么是这些工具</i></a>
+        <a class="doc reveal" data-tilt="6" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/02-pipeline.md" target="_blank" rel="noopener"><span>02</span><b>流水线</b><i>数据契约与门禁</i></a>
+        <a class="doc reveal" data-tilt="6" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/03-audio.md" target="_blank" rel="noopener"><span>03</span><b>音频分析</b><i>节拍、分轨、对齐</i></a>
+        <a class="doc reveal" data-tilt="6" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/04-pixel-craft.md" target="_blank" rel="noopener"><span>04</span><b>像素工艺</b><i>L1–L5 质感分级</i></a>
+        <a class="doc reveal" data-tilt="6" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/05-rendering-engines.md" target="_blank" rel="noopener"><span>05</span><b>渲染引擎</b><i>确定性检查清单</i></a>
+        <a class="doc reveal" data-tilt="6" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/06-qa.md" target="_blank" rel="noopener"><span>06</span><b>质检</b><i>什么算通过</i></a>
+        <a class="doc reveal" data-tilt="6" href="https://github.com/hhxpoint/code-to-mv/blob/main/docs/07-publishing-legal.md" target="_blank" rel="noopener"><span>07</span><b>发布与合规</b><i>授权与署名</i></a>
       </div>
 
       <div class="more-links reveal">
@@ -333,6 +352,7 @@
 </main>
 
 <footer class="foot">
+  <p class="foot-word" id="foot-word" aria-hidden="true">CODE TO MV</p>
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <p class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">CODE&nbsp;TO&nbsp;MV</span></p>
@@ -364,6 +384,8 @@
   <div class="dlg-meta"><p id="dlg-meta"></p><p id="dlg-tags"></p></div>
 </dialog>
 
+<script src="hero-gl.js"></script>
+<script src="motion.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

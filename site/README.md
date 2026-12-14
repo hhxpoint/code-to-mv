@@ -44,11 +44,26 @@ python -m http.server 8000 -d site
 
 ```
 index.html          单页结构（作品 / 工具库 / 技能 / 流程 / 标准 / 文档）
-styles.css          Night-16 调色板、像素 UI、响应式
-app.js              字体加载、滚动 reveal、作品弹窗、works.json 动态卡片
+styles.css          Night-16 调色板、像素 UI、3D 舞台与动效、响应式
+hero-gl.js          首屏 WebGL2 光线步进像素立体景（320×180 → 整数/锐利双线性放大）
+motion.js           动效引擎：开机、reveal、像素乱码、计数、3D 倾斜、视差、跑马灯、星空
+app.js              字体加载、导航滚动态、作品弹窗、works.json 动态卡片
 data/works.json     作品清单（唯一数据源）
 assets/             成片、封面、字体、favicon、OG 图
 ```
+
+## 首屏 3D 场景
+
+`hero-gl.js` 在 320×180 的离屏纹理里做光线步进（地形、水面反射、月亮、围巾小人），
+按 Night-16 调色板 + Bayer 8×8 有序抖动量化，画面只由 `t`、指针和滚动位置决定。
+画布缓冲区与设备像素 1:1，缩放由 blit 着色器的锐利双线性完成，因此任何宽度下像素格都均匀。
+
+WebGL2 不可用时自动回退到 `assets/hero.png` 静态图；`prefers-reduced-motion` 下只画一帧静帧。
+
+## 动效
+
+`motion.js` 全部是渐进增强：内容始终在 DOM 里，脚本失效时页面依然可读。
+开机遮罩只在同一会话首次访问出现，`sessionStorage` 记录状态。
 
 ## 字体
 

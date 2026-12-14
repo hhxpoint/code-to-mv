@@ -30,28 +30,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* Reveal on view */
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-    );
-    doc.querySelectorAll('.reveal').forEach(function (el) {
-      io.observe(el);
-    });
-  } else {
-    doc.querySelectorAll('.reveal').forEach(function (el) {
-      el.classList.add('in');
-    });
-  }
-
   /* Works */
   function tagsFrom(value) {
     return String(value || '')
@@ -76,11 +54,14 @@
     });
   }
 
+  var closing = false;
+
   function openWork(work) {
     if (!dialog || !video) {
       if (work.video) window.open(work.video, '_blank', 'noopener');
       return;
     }
+    if (closing) return;
     dlgTitle.textContent = work.title;
     dlgMeta.textContent = work.meta;
     dlgTags.textContent = work.tags.join(' · ');
@@ -92,11 +73,17 @@
   }
 
   function closeWork() {
-    if (!dialog.open) return;
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    dialog.close();
+    if (!dialog.open || closing) return;
+    closing = true;
+    dialog.classList.add('closing');
+    window.setTimeout(function () {
+      dialog.classList.remove('closing');
+      dialog.close();
+      closing = false;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }, 170);
   }
 
   if (dialog) {
@@ -114,7 +101,7 @@
 
   function makeCard(work) {
     var article = doc.createElement('article');
-    article.className = 'work-card';
+    article.className = 'work-card reveal in';
     article.dataset.work = '';
     article.dataset.id = work.id || '';
     article.dataset.title = work.title || '';
@@ -122,17 +109,28 @@
     article.dataset.video = work.video || '';
     article.dataset.poster = work.poster || '';
     article.dataset.tags = (work.tags || []).join(',');
+    if (work.id) article.setAttribute('data-tilt', '7');
 
     var button = doc.createElement('button');
     button.type = 'button';
     button.className = 'work-poster';
     button.setAttribute('aria-label', '播放 ' + (work.title || '作品'));
 
+    var frame = doc.createElement('span');
+    frame.className = 'poster-frame';
     var img = doc.createElement('img');
     img.src = work.poster || '';
     img.alt = work.title || '';
     img.loading = 'lazy';
-    button.appendChild(img);
+    frame.appendChild(img);
+    button.appendChild(frame);
+
+    var play = doc.createElement('span');
+    play.className = 'play';
+    play.setAttribute('aria-hidden', 'true');
+    play.innerHTML =
+      '<svg viewBox="0 0 12 12"><path d="M3 1h2v1h1v1h1v1h1v2H7v1H6v1H5v1H3z" fill="currentColor"/></svg>';
+    button.appendChild(play);
 
     if (work.duration) {
       var badge = doc.createElement('span');
@@ -163,8 +161,8 @@
       info.appendChild(ul);
     }
     article.appendChild(info);
-    article.classList.add('reveal', 'in');
     bindWork(article);
+    if (window.CTM && window.CTM.initTilt) window.CTM.initTilt(article);
     return article;
   }
 
