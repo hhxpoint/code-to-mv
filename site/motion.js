@@ -266,7 +266,7 @@
   window.CTM = window.CTM || {};
   window.CTM.initTilt = initTilt;
 
-  /* ---------- starfield ---------- */
+  /* ---------- chalk dust (was a starfield on the night theme) ---------- */
 
   var sky = doc.getElementById('sky');
   var sctx = sky ? sky.getContext('2d') : null;
@@ -274,7 +274,7 @@
   var sw = 0;
   var sh = 0;
   var stars = [];
-  var SKY = ['#161d3d', '#1e2850', '#273463', '#35437c', '#6e79a8', '#b9c1f0', '#f6e7ae'];
+  var SKY = ['#ecd9b4', '#e3c996', '#d9b97e', '#f1dfb6', '#e6c68d'];
 
   function sizeSky() {
     if (!sky) return;
@@ -282,7 +282,7 @@
     sh = Math.ceil(window.innerHeight / CELL);
     sky.width = sw;
     sky.height = sh;
-    var n = Math.round((sw * sh) / 620);
+    var n = Math.round((sw * sh) / 1500);
     var seed = 20031214;
     var rnd = function () {
       seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -294,9 +294,9 @@
         x: Math.floor(rnd() * sw),
         y: Math.floor(rnd() * sh),
         d: rnd() < 0.7 ? 0.12 : 0.34,
-        c: SKY[Math.floor(Math.pow(rnd(), 1.8) * SKY.length)],
+        c: SKY[Math.floor(Math.pow(rnd(), 1.5) * SKY.length)],
         ph: rnd() * 6.283,
-        sp: 0.6 + rnd() * 1.8
+        sp: 0.4 + rnd() * 1.2
       });
     }
   }
@@ -312,9 +312,10 @@
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       var y = (((s.y - (sy * s.d) / CELL) % sh) + sh) % sh;
+      var x = (((s.x + Math.sin(t * 0.21 + s.ph) * 5) % sw) + sw) % sw;
       if (Math.sin(t * s.sp + s.ph) < -0.72) continue;
       sctx.fillStyle = s.c;
-      sctx.fillRect(s.x, Math.floor(y), 1, 1);
+      sctx.fillRect(Math.floor(x), Math.floor(y), 1, 1);
     }
   }
 

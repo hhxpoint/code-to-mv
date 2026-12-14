@@ -1,0 +1,27 @@
+{
+  "name": "dusk-16",
+  "colors": 16,
+  "description": "暖色黄昏：蓝紫天顶过渡到杏色地平线，棕色地景，奶白太阳；治愈系像素 MV 的暖色调色板。",
+  "ramps": {
+    "sky": ["#6d7fa8", "#8f93b5", "#b99fae", "#dba59b", "#f0b184", "#f8c977", "#fde39b"],
+    "ground": ["#2b1c1a", "#4a2f2a", "#6e4536", "#96604a"],
+    "light": ["#fff3d0", "#ffd98a", "#f2b46a"],
+    "accent": ["#e8493a", "#f7a531"]
+  },
+  "roles": {
+    "sky": "L0 背景与抖动渐变，自上而下由蓝紫过渡到暖黄",
+    "ground": "地景，由远到近逐渐变暗",
+    "light": "日光/高光/文字主色，走加色缓冲时允许超出",
+    "accent": "唯一强调色，用于围巾、UI、重音"
+  },
+  "usage": {
+    "dominant": "sky",
+    "suggested_acts": ["intro: sky", "verse: ground", "chorus: light + accent"]
+  },
+  "notes": [
+    "无纯黑纯白；最暗 #2b1c1a，最亮 #fff3d0",
+    "天空只用 Bayer8 抖动，不做线性渐变",
+    "accent 每帧占比控制在 3% 以内",
+    "scene-core 的演示场景（pipeline/scene-core/scene.js）用的就是这套色"
+  ]
+}

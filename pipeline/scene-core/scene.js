@@ -1,4 +1,5 @@
 /* pixel scene demo — 320x180, 16 colors, deterministic render(t)
+ * Palette: warm dusk (放学路上), 16 colors total.
  *
  * Layers: sky (Bayer8 ramp) / stars / moon / far ridge / near ridge /
  *         foreground / figure (12 fps) / dust (additive) / title.
@@ -16,10 +17,10 @@
   const BEAT = 0.6; // 100 BPM, demo grid only; production reads audio.json
 
   const RAMPS = {
-    sky: ['#0b1026', '#131a3a', '#1c2854', '#2a3a6e', '#3d528f', '#5a72b0', '#8a9ccb'],
-    ground: ['#0a0f1e', '#101a30', '#16223f', '#1d2c4d'],
-    light: ['#f2e9c9', '#ffe9a3', '#c9d8ff'],
-    accent: ['#ff6b9d', '#ffb86b']
+    sky: ['#6d7fa8', '#8f93b5', '#b99fae', '#dba59b', '#f0b184', '#f8c977', '#fde39b'],
+    ground: ['#2b1c1a', '#4a2f2a', '#6e4536', '#96604a'],
+    light: ['#fff3d0', '#ffd98a', '#f2b46a'],
+    accent: ['#e8493a', '#f7a531']
   };
 
   const BAYER8 = [
@@ -148,7 +149,7 @@
       const s = STARS[i];
       const tw = 0.5 + 0.5 * Math.sin(t * 2.3 + s.phase);
       const v = s.b * (0.35 + 0.65 * tw);
-      addLight(s.x, s.y, v * 0.5, v * 0.55, v * 0.7);
+      addLight(s.x, s.y, v * 0.6, v * 0.5, v * 0.28);
     }
   }
 
@@ -178,7 +179,7 @@
         if (d2 > R * R || d2 <= r * r) continue;
         const k = 1 - Math.sqrt(d2) / R;
         const g = k * k * (0.38 + 0.18 * pulse);
-        addLight(cx + x, cy + y, g * 0.7, g * 0.64, g * 0.4);
+        addLight(cx + x, cy + y, g * 0.85, g * 0.62, g * 0.3);
       }
     }
   }

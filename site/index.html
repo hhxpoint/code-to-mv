@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CODE TO MV · 用代码把一首歌渲染成像素电影</title>
 <meta name="description" content="一个可复用的「代码 → 音乐视频」工作台：确定性逐帧渲染、320×180 原生像素画布、双编码后端、能直接开工的 Agent 技能与工具库。">
-<meta name="theme-color" content="#070b18">
+<meta name="theme-color" content="#fbf3e4">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hhxpoint.github.io/code-to-mv/">
 <meta property="og:title" content="CODE TO MV · 像素风代码 MV 工作台">
@@ -82,19 +82,18 @@
             <span class="mote m4" aria-hidden="true"></span>
             <div class="screen-bar">
               <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="screen-title">WEBGL2 RAYMARCH / 320 × 180</span>
-              <span class="screen-rec">REC</span>
+              <span class="screen-title">教室的午后<span class="st-sub"> · WEBGL2 实时渲染</span></span>
+              <span class="screen-rec">LIVE</span>
             </div>
-            <div class="screen-body" id="hero-screen" role="img" aria-label="实时渲染的像素夜景：星空、满月、层叠山脊、湖面月光与围巾小人">
-              <img id="hero-fallback" class="screen-fallback" src="assets/hero.png" width="1920" height="1080" alt="" aria-hidden="true" fetchpriority="high">
+            <div class="screen-body" id="hero-screen" role="img" aria-label="实时渲染的教室午后：黑板上的粉笔诗、红横幅、洒满阳光的课桌、玻璃弹珠、蜡笔和一张儿童蜡笔画">
+              <img id="hero-fallback" class="screen-fallback" src="assets/hero.png" width="1008" height="570" alt="" aria-hidden="true" fetchpriority="high">
               <canvas id="hero-gl" width="320" height="180" aria-hidden="true"></canvas>
-              <span class="scanlines" aria-hidden="true"></span>
               <span class="glass" aria-hidden="true"></span>
             </div>
             <figcaption class="screen-foot">
               <span id="hero-t">t = 5.20s</span>
-              <span>BAYER 8×8</span>
-              <span>DITHER 16</span>
+              <span>320 × 180 → 油画滤镜</span>
+              <span>FRAME = F(T)</span>
             </figcaption>
           </figure>
         </div>
@@ -313,7 +312,7 @@
       </div>
 
       <div class="qa-band reveal">
-        <img src="assets/section-still.png" width="1920" height="1080" alt="像素夜景静帧" loading="lazy">
+        <img src="assets/section-still.png" width="1008" height="570" alt="教室午后静帧" loading="lazy">
         <div class="qa-band-inner">
           <p class="sec-index">AUTOMATED QA</p>
           <p class="qa-line">调色板 16 色 · alpha 全 255 · 帧耗时受控 · 无 Math.random / Date.now</p>
