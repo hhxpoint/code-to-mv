@@ -31,3 +31,6 @@ Thumbs.db
 # keep folder markers
 !projects/_template/
 !examples/*.png
+
+# published showreel clips only; source audio/lyrics still never committed
+!site/assets/*.mp4

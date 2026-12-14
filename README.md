@@ -2,6 +2,8 @@
 
 > 用代码把一首歌做成 MV。每一帧都是时间的函数，每一个像素都是画出来的。
 
+**[→ 在线展示站：hhxpoint.github.io/code-to-mv](https://hhxpoint.github.io/code-to-mv/)**（源码在 [`site/`](site/)，加作品见 [site/README.md](site/README.md)）
+
 这是一个可复用的「代码 → 音乐视频」工作台，重点在 **像素风（pixel art）**：
 
 - **工具库**：经过筛选、标注稳定性与许可证的开源工具，不堆砌

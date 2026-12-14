@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "note": "新增作品：把 mp4 与 poster 放进 assets/，在 works 数组里加一条，push 即上线。id 必须唯一。",
+  "works": [
+    {
+      "id": "demo",
+      "title": "CODE TO MV · 引擎演示",
+      "meta": "hhxpoint · 2026 · 0:12",
+      "blurb": "确定性渲染、Bayer 抖动、双缓冲光效的 12 秒无声样片。",
+      "poster": "assets/demo-poster.png",
+      "video": "assets/demo.mp4",
+      "duration": "DEMO · 12s",
+      "tags": ["demo", "320×180", "24fps", "无声样片"]
+    }
+  ]
+}

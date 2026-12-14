@@ -272,6 +272,7 @@
     ensureCanvas();
     const time = Math.max(0, t);
     const withLight = !(opts && opts.light === false);
+    const withTitle = !(opts && opts.title === false);
 
     color.set(skyCache);
     light.fill(0);
@@ -300,8 +301,10 @@
 
     drawDust(time);
 
-    const title = 'CODE TO MV';
-    drawText(title, Math.round((W - titleWidth(title, 2)) / 2), 24, 2, LIGHT[0], GROUND[0]);
+    if (withTitle) {
+      const title = 'CODE TO MV';
+      drawText(title, Math.round((W - titleWidth(title, 2)) / 2), 24, 2, LIGHT[0], GROUND[0]);
+    }
 
     const data = image.data;
     for (let i = 0, j = 0; i < W * H; i++, j += 4) {
