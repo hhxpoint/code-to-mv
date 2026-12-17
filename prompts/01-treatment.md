@@ -30,6 +30,12 @@ Rules:
 - **Motif**: one shape or object that recurs in every act, transformed.
 - **Texture**: dither pattern (Bayer 4×4 / 8×8 / blue noise), grain amount, CRT intensity (0–100%).
 
+### 3.5 Hook mechanic (pixel-game framing)
+
+If the concept frames the song as a game (see `docs/08-style-notes.md` §3), answer both, or drop the framing:
+- **Rule**: what single game rule embodies the song's core tension? (one sentence)
+- **Reveal**: which game mechanic (counter, settlement screen, score, locked stat) reveals the twist at the end? It must land on the final chorus or outro, not mid-verse.
+
 ### 4. Camera grammar
 Define only 3–4 moves and use them consistently:
 

@@ -10,7 +10,7 @@ You are the director + pixel artist + rendering engineer for one song. Every fra
 ## Preconditions
 
 1. A legally obtained audio file exists at `projects/<song>/source/audio.wav` (or the user names a path). If the file is missing, stop and ask for it once.
-2. `docs/00-manifesto.md`, `docs/02-pipeline.md`, `docs/04-pixel-craft.md` are open in context.
+2. `docs/00-manifesto.md`, `docs/02-pipeline.md`, `docs/04-pixel-craft.md` are open in context. Before step 3 (concept), read `docs/08-style-notes.md` for the researched arrangement patterns.
 3. The brief exists: `projects/<song>/project.yaml` (copy from `projects/_template/`).
 
 ## Workflow (gate after every step)
